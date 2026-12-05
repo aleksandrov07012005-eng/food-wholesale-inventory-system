@@ -43,11 +43,14 @@ DB_PORT=5432
 python manage.py migrate
 python manage.py createsuperuser
  ```
-7. Запустите сервер разработки:
+7. Загрузить демонстрационные товары, партии и синтетическую историю продаж в базу данных:
  ```text
-python manage.py runserver
+python init_demo_data.py
 ```
-
+8. Запустить сервер разработки:
+ ```text
+python manage.py runserver 
+```
 ## Использование
 После запуска сервер доступен локально по адресу http://127.0.0.1:8000/.
 Основные адреса
@@ -63,6 +66,20 @@ python manage.py runserver
 Подбор партий по FEFO: GET http://127.0.0.1:8000/api/batches/fefo/
 
 Отгрузка партии: POST http://127.0.0.1:8000/api/batches/{id}/ship/
+
+История продаж: https://127.0.0.1:8000/api/sales-history/
+
+Загрузить истории продаж из CSV: POST https://127.0.1:8000/api/forecasts/
+
+Прогнозы спроса: https://127.0.0.1:8000/api/forecast/
+
+Запустить обучения ML-модели, расчета прогноза и плана закупок: POST https://127.0.1:8000/api/forecasts/run/
+
+Рекомендации по закупкам: https://127.0.1:8000/api/recommendations
+
+Согласование рекомендации: POST https://127.0.1:8000/api/recommendations/{id}/approve/
+
+
 
 Ролевая модель
 
@@ -89,7 +106,12 @@ food-wholesale-inventory-system/
 │   └── .env.example        # Шаблон настроек подключения к БД
 ├── diagrams/   # UML-диаграммы
 ├── frontend/   # Клиентская часть на React  
-├── ml_module/  # Скрипты машинного обучения
+├── ml_module/                      # Модуль машинного обучения и планирования закупок
+│   ├── generate_synthetic_data.py  # Генератор синтетической истории продаж
+│   ├── data_preparation.py         # Подготовка временных рядов и признаков
+│   ├── forecast_model.py           # Обучение GradientBoostingRegressor и расчет прогноза
+│   ├── purchase_plan.py            # Расчет страхового запаса, ROP и плана закупок
+│   └── synthetic_sales.csv         # Тестовый набор данных по истории продаж
 ├── docs/       # Схемы БД, скриншоты, документация
 ├── .gitignore  # Файлы, игнорируемые Git
 ├── LICENSE     # Условие использования ПО
